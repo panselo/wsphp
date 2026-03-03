@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<script>
+function sendRequest(method, data = null) {
+  const xmlhttp = new XMLHttpRequest();
+  xmlhttp.onload = function () {
+    document.getElementById("demo").innerHTML = this.responseText;
+  };
+
+  xmlhttp.open(method, "index.php");
+  xmlhttp.setRequestHeader("Content-type", "application/json");
+  if (data) {
+    xmlhttp.send(JSON.stringify(data));
+  } else {
+    xmlhttp.send();
+  }
+}
+
+function createData() {
+  const formData = { nome: "prova", valore: 3 };
+  sendRequest("POST", formData);
+}
+
+function readData() {
+  sendRequest("GET");
+}
+
+function updateData() {
+  const formData = { id: 1, nome: "modificato", valore: 5 };
+  sendRequest("PUT", formData);
+}
+
+function deleteData() {
+  const formData = { id: 1 };
+  sendRequest("DELETE", formData);
+}
+
+</script>
+<body>
+<h2>Richiesta CRUD con JSON</h2>
+
+<button onclick="createData()">Crea</button>
+<button onclick="readData()">Leggi</button>
+<button onclick="updateData()">Aggiorna</button>
+<button onclick="deleteData()">Elimina</button>
+
+<p id="demo"></p>
+</body>
+</html>
